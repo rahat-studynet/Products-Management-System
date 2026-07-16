@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Checkout</title>
+
+    <style>
+        /* Basic page reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Page background */
+        body {
+            background-color: #f4f6f9;
+            padding: 40px;
+            color: #333;
+        }
+
+        /* Main white card */
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        /* Page title */
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+
+        .page-caption {
+            color: #7f8c8d;
+            margin-bottom: 22px;
+            line-height: 1.5;
+            border-bottom: 2px solid #f0f2f5;
+            padding-bottom: 14px;
+            font-size: 14px;
+        }
+
+        /* Checkout note box */
+        .checkout-note {
+            background-color: #eaf4fc;
+            color: #21618c;
+            border: 1px solid #aed6f1;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            font-size: 14px;
+        }
+
+        /* Table wrapper */
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        /* Checkout table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 25px;
+        }
+
+        th, td {
+            padding: 14px;
+            border-bottom: 1px solid #e0e0e0;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8f9fa;
+            color: #7f8c8d;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        td {
+            font-size: 14px;
+        }
+
+        .product-name {
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        .quantity {
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        .stock {
+            color: #27ae60;
+            font-weight: 700;
+        }
+
+        /* Button row */
+        .button-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            flex: 1;
+            text-align: center;
+            padding: 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .btn-confirm {
+            background-color: #2ecc71;
+            color: white;
+        }
+
+        .btn-confirm:hover {
+            background-color: #27ae60;
+        }
+
+        .btn-back {
+            background-color: #3498db;
+            color: white;
+        }
+
+        .btn-back:hover {
+            background-color: #2980b9;
+        }
+
+        .btn-logout {
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        .btn-logout:hover {
+            background-color: #c0392b;
+        }
+
+        /* Mobile responsive */
+        @media (max-width: 650px) {
+            body {
+                padding: 20px;
+            }
+
+            .button-row {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Page title -->
+    <h1>Checkout</h1>
+    <p class="page-caption">Review your cart items before confirming checkout.</p>
+
+    <!-- Checkout information -->
+    <div class="checkout-note">
+        After confirmation, product stock will be reduced and your cart will be cleared.
+    </div>
+
+    <!-- Cart item review table -->
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Quantity</th>
+                    <th>Available Stock</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in cart_items %}
+                    <tr>
+                        <td class="product-name">{{ item.product.name }}</td>
+                        <td class="quantity">{{ item.quantity }}</td>
+                        <td class="stock">{{ item.product.stock }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Confirm checkout form -->
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="button-row">
+            <button type="submit" class="btn btn-confirm" onclick="return confirm('Confirm checkout now?');">
+                Confirm Checkout
+            </button>
+
+            <a href="/my-cart/" class="btn btn-back">
+                Back to Cart
+            </a>
+
+            <a href="/logout/" class="btn btn-logout">
+                Logout
+            </a>
+        </div>
+    </form>
+
+</div>
+
+</body>
+</html>

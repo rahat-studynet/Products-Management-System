@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Product Management</title>
+
+    <style>
+        /* Basic page reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Page background */
+        body {
+            background-color: #f4f6f9;
+            padding: 40px;
+            color: #333;
+        }
+
+        /* Main white card */
+        .container {
+            max-width: 1150px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        /* Page header */
+        .header-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+            border-bottom: 2px solid #f0f2f5;
+            padding-bottom: 15px;
+        }
+
+        h1 {
+            color: #2c3e50;
+            font-size: 28px;
+        }
+
+        .page-caption {
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-top: 6px;
+        }
+
+        /* Top buttons */
+        .button-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 10px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-dashboard {
+            background-color: #3498db;
+        }
+
+        .btn-dashboard:hover {
+            background-color: #2980b9;
+        }
+
+        .btn-add {
+            background-color: #2ecc71;
+        }
+
+        .btn-add:hover {
+            background-color: #27ae60;
+        }
+
+        .btn-logout {
+            background-color: #e74c3c;
+        }
+
+        .btn-logout:hover {
+            background-color: #c0392b;
+        }
+
+        /* Message box */
+        .message {
+            padding: 12px 14px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .message.success {
+            background-color: #eafaf1;
+            color: #1e8449;
+            border: 1px solid #abebc6;
+        }
+
+        .message.error {
+            background-color: #fdecea;
+            color: #c0392b;
+            border: 1px solid #f5b7b1;
+        }
+
+        /* Table wrapper */
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        /* Product table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 14px;
+            border-bottom: 1px solid #e0e0e0;
+            text-align: left;
+            vertical-align: middle;
+        }
+
+        th {
+            background-color: #f8f9fa;
+            color: #7f8c8d;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        td {
+            font-size: 14px;
+        }
+
+        .product-img {
+            width: 68px;
+            height: 68px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+        }
+
+        .no-image {
+            color: #95a5a6;
+            font-size: 13px;
+        }
+
+        .product-name {
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        .description {
+            max-width: 280px;
+            color: #7f8c8d;
+            line-height: 1.4;
+        }
+
+        .price {
+            color: #27ae60;
+            font-weight: 700;
+        }
+
+        .stock {
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        .created-date {
+            color: #7f8c8d;
+            font-size: 13px;
+        }
+
+        /* Action buttons */
+        .action-group {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-edit {
+            background-color: #3498db;
+        }
+
+        .btn-edit:hover {
+            background-color: #2980b9;
+        }
+
+        .btn-delete {
+            background-color: #e74c3c;
+        }
+
+        .btn-delete:hover {
+            background-color: #c0392b;
+        }
+
+        /* Empty product message */
+        .empty-message {
+            text-align: center;
+            padding: 35px;
+            color: #95a5a6;
+            font-style: italic;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        /* Mobile responsive */
+        @media (max-width: 768px) {
+            body {
+                padding: 20px;
+            }
+
+            .header-section {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .button-group {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Page title and admin action buttons -->
+    <div class="header-section">
+        <div>
+            <h1>Product Management</h1>
+            <p class="page-caption">Admin can add, edit, delete, and manage product stock from here.</p>
+        </div>
+
+        <div class="button-group">
+            <a href="/admin-dashboard/" class="btn btn-dashboard">Dashboard</a>
+            <a href="/admin-products/add/" class="btn btn-add">+ Add Product</a>
+            <a href="/logout/" class="btn btn-logout">Logout</a>
+        </div>
+    </div>
+
+    <!-- Success or error messages -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message {{ message.tags }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <!-- Product list table -->
+    {% if products %}
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Image</th>
+                        <th>Product Name</th>
+                        <th>Description</th>
+                        <th>Price</th>
+                        <th>Stock</th>
+                        <th>Created At</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for product in products %}
+                        <tr>
+                            <td>
+                                {% if product.image %}
+                                    <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-img">
+                                {% else %}
+                                    <span class="no-image">No image</span>
+                                {% endif %}
+                            </td>
+
+                            <td class="product-name">{{ product.name }}</td>
+
+                            <td class="description">{{ product.description }}</td>
+
+                            <td class="price">BDT {{ product.price }}</td>
+
+                            <td class="stock">{{ product.stock }}</td>
+
+                            <td class="created-date">{{ product.created_at }}</td>
+
+                            <td>
+                                <div class="action-group">
+                                    <a href="/admin-products/edit/{{ product.id }}/" class="btn btn-edit">Edit</a>
+
+                                    <form method="POST" action="/admin-products/delete/{{ product.id }}/">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn btn-delete" onclick="return confirm('Are you sure you want to delete this product?');">
+                                            Delete
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-message">
+            No products have been added yet.
+        </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

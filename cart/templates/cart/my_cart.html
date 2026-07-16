@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Cart</title>
+
+    <style>
+        /* Basic page reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Page background */
+        body {
+            background-color: #f4f6f9;
+            padding: 40px;
+            color: #333;
+        }
+
+        /* Main white card */
+        .container {
+            max-width: 1050px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        /* Page header */
+        .header-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+            border-bottom: 2px solid #f0f2f5;
+            padding-bottom: 15px;
+        }
+
+        h1 {
+            color: #2c3e50;
+            font-size: 28px;
+        }
+
+        .page-caption {
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-top: 6px;
+        }
+
+        /* Top buttons */
+        .button-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 10px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-products {
+            background-color: #3498db;
+        }
+
+        .btn-products:hover {
+            background-color: #2980b9;
+        }
+
+        .btn-checkout {
+            background-color: #2ecc71;
+        }
+
+        .btn-checkout:hover {
+            background-color: #27ae60;
+        }
+
+        .btn-logout {
+            background-color: #e74c3c;
+        }
+
+        .btn-logout:hover {
+            background-color: #c0392b;
+        }
+
+        .btn-remove {
+            background-color: #e74c3c;
+            padding: 8px 12px;
+            font-size: 13px;
+        }
+
+        .btn-remove:hover {
+            background-color: #c0392b;
+        }
+
+        /* Message box */
+        .message {
+            padding: 12px 14px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .message.success {
+            background-color: #eafaf1;
+            color: #1e8449;
+            border: 1px solid #abebc6;
+        }
+
+        .message.error {
+            background-color: #fdecea;
+            color: #c0392b;
+            border: 1px solid #f5b7b1;
+        }
+
+        /* Table wrapper */
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        /* Cart table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 14px;
+            border-bottom: 1px solid #e0e0e0;
+            text-align: left;
+            vertical-align: middle;
+        }
+
+        th {
+            background-color: #f8f9fa;
+            color: #7f8c8d;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        td {
+            font-size: 14px;
+        }
+
+        .product-img {
+            width: 68px;
+            height: 68px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+        }
+
+        .no-image {
+            color: #95a5a6;
+            font-size: 13px;
+        }
+
+        .product-name {
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        .price {
+            color: #27ae60;
+            font-weight: 700;
+        }
+
+        .item-total {
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        /* Quantity control */
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-quantity {
+            width: 30px;
+            height: 30px;
+            border: none;
+            border-radius: 5px;
+            background-color: #3498db;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .btn-quantity:hover {
+            background-color: #2980b9;
+        }
+
+        .quantity-number {
+            min-width: 25px;
+            text-align: center;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        /* Grand total section */
+        .grand-total {
+            text-align: right;
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #2c3e50;
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        /* Empty cart message */
+        .empty-message {
+            text-align: center;
+            padding: 35px;
+            color: #95a5a6;
+            font-style: italic;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        /* Mobile responsive */
+        @media (max-width: 768px) {
+            body {
+                padding: 20px;
+            }
+
+            .header-section {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .button-group {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Page title and user action buttons -->
+    <div class="header-section">
+        <div>
+            <h1>My Cart</h1>
+            <p class="page-caption">Review your selected products, update quantity, remove items, or continue checkout.</p>
+        </div>
+
+        <div class="button-group">
+            <a href="/products/" class="btn btn-products">Products</a>
+            <a href="/checkout/" class="btn btn-checkout">Checkout</a>
+            <a href="/logout/" class="btn btn-logout">Logout</a>
+        </div>
+    </div>
+
+    <!-- Success or error messages -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message {{ message.tags }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <!-- Cart item table -->
+    {% if cart_data %}
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Image</th>
+                        <th>Product</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Total</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for row in cart_data %}
+                        <tr>
+                            <td>
+                                {% if row.item.product.image %}
+                                    <img src="{{ row.item.product.image.url }}" alt="{{ row.item.product.name }}" class="product-img">
+                                {% else %}
+                                    <span class="no-image">No image</span>
+                                {% endif %}
+                            </td>
+
+                            <td class="product-name">{{ row.item.product.name }}</td>
+
+                            <td class="price">BDT {{ row.item.product.price }}</td>
+
+                            <td>
+                                <div class="quantity-control">
+                                    <form method="POST" action="/decrease-cart/{{ row.item.id }}/">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn-quantity">-</button>
+                                    </form>
+
+                                    <span class="quantity-number">{{ row.item.quantity }}</span>
+
+                                    <form method="POST" action="/increase-cart/{{ row.item.id }}/">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn-quantity">+</button>
+                                    </form>
+                                </div>
+                            </td>
+
+                            <td class="item-total">BDT {{ row.item_total }}</td>
+
+                            <td>
+                                <form method="POST" action="/remove-from-cart/{{ row.item.id }}/">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-remove" onclick="return confirm('Remove this item from your cart?');">
+                                        Remove
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Grand total amount -->
+        <div class="grand-total">
+            Grand Total: BDT {{ grand_total }}
+        </div>
+
+    {% else %}
+        <div class="empty-message">
+            Your cart is empty. Please add products before checkout.
+        </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

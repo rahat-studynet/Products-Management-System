@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Available Products</title>
+
+    <style>
+        /* Basic page reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Page background */
+        body {
+            background-color: #f4f6f9;
+            padding: 40px;
+            color: #333;
+        }
+
+        /* Main page container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Top header card */
+        .header-section {
+            background-color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        h1 {
+            color: #2c3e50;
+            font-size: 28px;
+        }
+
+        .page-caption {
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-top: 6px;
+        }
+
+        /* Header buttons */
+        .button-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 10px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .btn-cart {
+            background-color: #3498db;
+        }
+
+        .btn-cart:hover {
+            background-color: #2980b9;
+        }
+
+        .btn-logout {
+            background-color: #e74c3c;
+        }
+
+        .btn-logout:hover {
+            background-color: #c0392b;
+        }
+
+        /* Message box */
+        .message {
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+        }
+
+        .message.success {
+            background-color: #eafaf1;
+            color: #1e8449;
+            border: 1px solid #abebc6;
+        }
+
+        .message.error {
+            background-color: #fdecea;
+            color: #c0392b;
+            border: 1px solid #f5b7b1;
+        }
+
+        .message.info {
+            background-color: #eaf4fc;
+            color: #21618c;
+            border: 1px solid #aed6f1;
+        }
+
+        /* Product grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        /* Product card */
+        .product-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+            margin-bottom: 15px;
+        }
+
+        .no-image {
+            width: 100%;
+            height: 200px;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #95a5a6;
+            background-color: #f8f9fa;
+        }
+
+        .product-name {
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-size: 20px;
+        }
+
+        .product-description {
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .price {
+            color: #27ae60;
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .stock {
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+
+        .btn-add-cart {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background-color: #2ecc71;
+            color: white;
+            padding: 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 15px;
+            transition: 0.3s;
+        }
+
+        .btn-add-cart:hover {
+            background-color: #27ae60;
+        }
+
+        /* Empty product message */
+        .empty-message {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            color: #95a5a6;
+            font-style: italic;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        /* Mobile responsive */
+        @media (max-width: 700px) {
+            body {
+                padding: 20px;
+            }
+
+            .header-section {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .button-group {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Page title and user buttons -->
+    <div class="header-section">
+        <div>
+            <h1>Available Products</h1>
+            <p class="page-caption">Browse products, add items to your cart, and continue to checkout.</p>
+        </div>
+
+        <div class="button-group">
+            <a href="/my-cart/" class="btn btn-cart">My Cart</a>
+            <a href="/logout/" class="btn btn-logout">Logout</a>
+        </div>
+    </div>
+
+    <!-- Success or error messages -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message {{ message.tags }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <!-- Product cards -->
+    {% if products %}
+        <div class="product-grid">
+            {% for product in products %}
+                <div class="product-card">
+
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-image">
+                    {% else %}
+                        <div class="no-image">No Image</div>
+                    {% endif %}
+
+                    <h2 class="product-name">{{ product.name }}</h2>
+
+                    <p class="product-description">
+                        {{ product.description }}
+                    </p>
+
+                    <p class="price">
+                        BDT {{ product.price }}
+                    </p>
+
+                    <p class="stock">
+                        Available Stock: {{ product.stock }}
+                    </p>
+
+                    <a href="/add-to-cart/{{ product.id }}/" class="btn-add-cart">
+                        Add to Cart
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-message">
+            No products are available right now.
+        </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
